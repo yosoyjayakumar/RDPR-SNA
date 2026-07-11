@@ -1,54 +1,55 @@
-# RDPR-SNA
+# RDRP-SNA
 
-A web-based portal providing quick access to various websites and services related to the Rural Development and Panchayat Raj (RDPR) department and other relevant entities. This project is designed to streamline access to frequently used online resources for government officials and staff.
+A web-based dashboard portal for the Rural Development and Panchayat Raj (RDRP) department, providing quick access to government schemes, banking portals, tax services, utility tools, offline games, and engineering calculators. Designed to streamline access to frequently used online resources for government officials and staff.
 
 ## Features
 
-*   **Centralized Dashboard:** A single page with a collection of links to important websites.
-*   **Categorized Links:** Websites are grouped into logical sections for easy navigation (e.g., Featured, Scheme Side, etc.).
-*   **Quick Search:** A search bar to filter and find specific websites quickly.
-*   **Responsive Design:** The layout adapts to different screen sizes, making it accessible on desktops, tablets, and mobile devices.
-*   **Visit Counter:** Tracks the number of times the page has been visited.
-*   **Animated Background:** A visually appealing animated background using HTML5 Canvas.
+- **Centralized Link Dashboard** — categorized cards for Featured, Tools, Scheme Side (A1–A5), and Random links
+- **Global Search** — live filter by title or URL to quickly find resources
+- **Offline Mini-Games (Arcade Zone)** — Word Scramble, 3x3 Sliding Puzzle, Guess the Number, Math Challenge, Tic Tac Toe, and Chess Sandbox
+- **Engineers Tool** — construction calculators for road surface, bridge load, building volume, rebar weight, earthwork, and concrete quantity with a numeric on-screen keypad
+- **Visit Counter** — tracks page visits via CounterAPI.dev with a localStorage fallback
+- **7 Built-in Themes** — Automatic daily, Cosmic Violet, Midnight Aurora, Cyberpunk Glow, Ocean Breeze, Solar Eclipse, Nordic Forest
+- **Animated Canvas Background** — interactive particle network that adapts to the selected theme
+- **Responsive Design** — works on desktop, tablet, and mobile devices
 
 ## Technology Stack
 
-*   **HTML5**
-*   **CSS3**
-*   **Vanilla JavaScript**
-*   **CounterAPI.dev:** For tracking page visits.
+- **HTML5**
+- **CSS3** with glassmorphism UI and dynamic theme palettes
+- **Vanilla JavaScript** (no build tools or dependencies)
+- **CounterAPI.dev** for visit tracking
 
 ## How to Use
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/yosoyjayakumar/RDPR-SNA.git
-    ```
-2.  Navigate to the project directory:
-    ```bash
-    cd RDPR-SNA
-    ```
-3.  Open the `index.html` file in your preferred web browser.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yosoyjayakumar/RDRP-SNA.git
+   ```
+2. Open `index.html` in your preferred web browser.
+
+## Deployment
+
+This project is deployed via **GitHub Pages** using the workflows in `.github/workflows/`.
 
 ## Screenshots
 
-*A screenshot of the main dashboard page.*
-
-![Screenshot of RDPR-SNA dashboard](Icon/screenshot.png)  <!-- Please replace with an actual screenshot -->
-
+![RDRP-SNA Dashboard](Icon/screenshot.png)
 
 ## File Structure
 
 ```
 .
-├── Icon/                  # Icons for the website cards
-├── index.html             # The main HTML file
-├── README.md              # This file
-├── scripts.js             # JavaScript for functionality and animations
-├── styles.css             # CSS for styling the website
-└── urls.js                # JavaScript file containing the URLs for the cards
+├── .github/workflows/     # GitHub Pages deployment configs
+├── Icon/                  # Card icons and favicon
+├── index.html             # Main dashboard, games, and engineers tool
+├── scripts.js             # Theme, games, calculators, canvas, search logic
+├── styles.css             # Glassmorphism styles and theme definitions
+├── urls.js                # URL mappings for dashboard cards
+└── README.md
 ```
 
 ## Credits
 
-This project uses icons to represent different websites. The visit counter is powered by [CounterAPI.dev](httpsp://counterapi.dev/).
+- Visit counter powered by [CounterAPI.dev](https://counterapi.dev/)
+- Icons are used to represent different websites and tools
