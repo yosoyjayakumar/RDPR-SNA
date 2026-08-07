@@ -14,7 +14,7 @@ window.URLS = {
     //Scheme Side
     "AGAMT": "https://tnagamt.indianbank.bank.in/select-scheme",
     "VPTAX": "https://vptax.tnrd.tn.gov.in/",
-    "TNPASS": "https://tndrdpri.indianbankuat.bank.in/login",
+    "TNPASS": "https://tndrdpri.indianbank.bank.in/login",
 
     //A1 Section
     "E2E": "https://ipms.tnrd.tn.gov.in/login.php",

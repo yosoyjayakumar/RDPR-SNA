@@ -516,6 +516,7 @@ h1 {
     cursor: pointer;
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
     border: 1px solid var(--card-border);
+    position: relative;
 }
 
 .card:hover {
@@ -552,6 +553,44 @@ h1 {
     font-size: 0.95rem;
     text-align: center;
     transition: color 0.3s ease;
+}
+
+.card-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 3px 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+}
+
+.card-badge.updated {
+    background: linear-gradient(45deg, #f59e0b, #d97706);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+.card-badge.new {
+    background: linear-gradient(45deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+.card-badge.tnpass {
+    background: linear-gradient(45deg, #ec4899, #be185d);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4);
+}
+
+.card-badge .badge-icon {
+    margin-right: 3px;
 }
 .section {
     margin-top: 1.2rem;
