@@ -124,7 +124,7 @@
                         </div>
                         <div class="card" data-url-key="TNPASS" onclick="openMapped('TNPASS')">
                             <div class="card-media"><img src="Icon/TNPASS.png" class="card-logo" alt="TNPASS"></div>
-                            <span class="card-badge tnpass"><span class="badge-icon">✓</span>Updated</span>
+                            <span class="card-badge tnpass"><span class="badge-icon"></span>Updated</span>
                             <div class="card-title">TNPASS</div>
                         </div>
                     </div>
@@ -136,6 +136,11 @@
                         <div class="card" data-url-key="E2E" onclick="openMapped('E2E')">
                                <div class="card-media"><img src="Icon/E2E.png" class="card-logo" alt="E2E"></div>
                             <div class="card-title">E2E</div>
+                        </div>
+                         <div class="card" data-url-key="NHIS" onclick="openMapped('NHIS')">
+                               <div class="card-media"><img src="Icon/NHIS.png" class="card-logo" alt="NHIS"></div>
+                               <span class="card-badge tnpass"><span class="badge-icon"></span>New</span>
+                            <div class="card-title">NHIS Card</div>
                         </div>
                     </div>
                 </section>
@@ -590,8 +595,27 @@
 
     </div>
     <div id="numericKeypad" class="numeric-keypad hidden" aria-hidden="true"></div>
-    <script src="urls.js"></script>
-    <script src="scripts.js"></script>
+    <script>
+        (async function() {
+            try {
+                const response = await fetch('urls.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    window.URLS = {};
+                    if (data.sections) {
+                        for (const section of Object.values(data.sections)) {
+                            Object.assign(window.URLS, section);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to load urls.json:', e);
+            }
+            const script = document.createElement('script');
+            script.src = 'scripts.js';
+            document.body.appendChild(script);
+        })();
+    </script>
     <!-- <script>
         document.addEventListener("visibilitychange", function() {
             if (document.visibilityState === 'visible') {

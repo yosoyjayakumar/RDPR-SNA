@@ -45,7 +45,7 @@ This project is deployed via **GitHub Pages** using the workflows in `.github/wo
 ├── index.html             # Main dashboard, games, and engineers tool
 ├── scripts.js             # Theme, games, calculators, canvas, search logic
 ├── styles.css             # Glassmorphism styles and theme definitions
-├── urls.js                # URL mappings for dashboard cards
+├── urls.json               # URL mappings for dashboard cards
 └── README.md
 ```
 

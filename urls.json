@@ -1,0 +1,194 @@
+{
+    "sections": {
+        "Featured": {
+            "GOs": {
+                "url": "https://www.tn.gov.in/godept_list.php",
+                "img": "Icon/GO.png",
+                "alt": "G.O's"
+            },
+            "HC Case Status": {
+                "url": "https://hcservices.ecourts.gov.in/ecourtindiaHC/cases/case_no.php?state_cd=10&dist_cd=1&court_code=1&stateNm=Madras#",
+                "img": "Icon/ecourts.png",
+                "alt": "High Court Case Status"
+            },
+            "NIC_Mail": {
+                "url": "https://accounts.mgovcloud.in/",
+                "img": "Icon/email.png",
+                "alt": "NIC_Mail"
+            },
+            "TNRD": {
+                "url": "https://tnrd.tn.gov.in/project/home.php",
+                "img": "Icon/TNRD.png",
+                "alt": "TNRD"
+            },
+            "Karuvoolam": {
+                "url": "https://www.karuvoolam.tn.gov.in/web/tnta/",
+                "img": "Icon/Karuvoolam.png",
+                "alt": "Karuvoolam"
+            },
+            "WhatsApp": {
+                "url": "https://web.whatsapp.com/",
+                "img": "Icon/WhatsApp.png",
+                "alt": "WhatsApp"
+            },
+            "IlovePDF": {
+                "url": "https://www.ilovepdf.com/",
+                "img": "Icon/IlovePDF.png",
+                "alt": "I Love PDF"
+            },
+            "PDF.io": {
+                "url": "https://pdf.io/",
+                "img": "Icon/PDFio.png",
+                "alt": "PDF.io"
+            },
+            "11zon": {
+                "url": "https://www.11zon.com/",
+                "img": "Icon/11zon.png",
+                "alt": "11zon"
+            }
+        },
+        "Tools": {},
+        "Scheme Side": {
+            "AGAMT": {
+                "url": "https://tnagamt.indianbank.bank.in/select-scheme",
+                "img": "Icon/AGAMT.png",
+                "alt": "AGAMT"
+            },
+            "VPTAX": {
+                "url": "https://vptax.tnrd.tn.gov.in/",
+                "img": "Icon/VPTAX.png",
+                "alt": "VPTAX"
+            },
+            "TNPASS": {
+                "url": "https://tndrdpri.indianbank.bank.in/login",
+                "img": "Icon/TNPASS.png",
+                "alt": "TNPASS",
+                "badge": {
+                    "icon": "✓",
+                    "text": "Updated"
+                }
+            }
+        },
+        "A1 Section": {
+            "E2E": {
+                "url": "https://ipms.tnrd.tn.gov.in/login.php",
+                "img": "Icon/E2E.png",
+                "alt": "E2E"
+            },
+            "NHIS": {
+                "url": "https://tnnhis2016.com/TNEMPLOYEE/TNEmpECard_new.aspx",
+                "img": "Icon/NHIS.png",
+                "alt": "NHIS",
+                "badge": {
+                    "icon": "✓",
+                    "text": "New"
+                }
+            }
+        },
+        "A2 Section": {
+            "SIDS, RBIOCGS & CFSIDS": {
+                "url": "https://tnrdprsis.iob.bank.in/login",
+                "img": "Icon/SIDS, CFSIDS & RBIOCGS.png",
+                "alt": "SIDS, RBIOCGS & CFSIDS"
+            },
+            "MLACDS": {
+                "url": "https://tnrdmlacds.iob.bank.in/login",
+                "img": "Icon/MLACDS.png",
+                "alt": "MLACDS"
+            },
+            "NNT": {
+                "url": "https://tnrdnnt.iob.bank.in/login",
+                "img": "Icon/NNT.png",
+                "alt": "NNT"
+            },
+            "MPLADS": {
+                "url": "https://mplads.mospi.gov.in/digigov/Login.zul",
+                "img": "Icon/MPLADS.png",
+                "alt": "MPLADS"
+            },
+            "MI Tank": {
+                "url": "https://tnagamt.indianbank.bank.in/select-scheme",
+                "img": "Icon/MI Tank.png",
+                "alt": "MI Tank"
+            },
+            "NABARD": {
+                "url": "https://drdasna.rbl.bank.in/login",
+                "img": "Icon/NABARD.png",
+                "alt": "NABARD"
+            }
+        },
+        "A3 Section": {
+            "15thfc": {
+                "url": "https://egramswaraj.gov.in/",
+                "img": "Icon/15thFC.png",
+                "alt": "15th FC BP"
+            }
+        },
+        "A4 Section": {
+            "GST": {
+                "url": "https://services.gst.gov.in/services/login",
+                "img": "Icon/GST.png",
+                "alt": "GST"
+            },
+            "IT": {
+                "url": "https://www.incometax.gov.in/iec/foportal/",
+                "img": "Icon/IT.png",
+                "alt": "IT"
+            },
+            "CAMS": {
+                "url": "https://cams.tn.gov.in/",
+                "img": "Icon/CAMS.png",
+                "alt": "CAMS"
+            },
+            "CPS Employee": {
+                "url": "http://cps.tn.gov.in/public/index.php",
+                "img": "Icon/CPSEmployee.png",
+                "alt": "CPS Employee"
+            },
+            "GPF Employee": {
+                "url": "https://www.agae.tn.nic.in/onlinegpf/loginnew.aspx",
+                "img": "Icon/GPFEmploye.png",
+                "alt": "GPF Employee"
+            }
+        },
+        "A5 Section": {
+            "Zoho": {
+                "url": "https://www.zoho.com/desk/login.html",
+                "img": "Icon/ZOHO.png",
+                "alt": "ZOHO Petition"
+            },
+            "ooratchimani": {
+                "url": "https://ooratchimani.org/#/login-link",
+                "img": "Icon/Ooratchimani.png",
+                "alt": "Ooratchimani"
+            },
+            "Punal": {
+                "url": "https://rd.punal.tn.gov.in/#/",
+                "img": "Icon/Punal.png",
+                "alt": "Punal"
+            }
+        },
+        "Random": {
+            "Speed Test": {
+                "url": "https://fast.com/#",
+                "img": "Icon/speedtest.png",
+                "alt": "Speed Test"
+            },
+            "Number2Words": {
+                "url": "https://num2word.com/",
+                "img": "Icon/Number2Words.png",
+                "alt": "Number to Words"
+            },
+            "unicode2suntommy": {
+                "url": "https://tamilfontconverter.com/unicode-to-suntommy/",
+                "img": "Icon/unicode2suntommy.png",
+                "alt": "Unicode To Suntommy"
+            },
+            "English to Tamil": {
+                "url": "https://translate.google.co.in/?sl=en&tl=ta&op=docs",
+                "img": "Icon/Translate.png",
+                "alt": "English to Tamil"
+            }
+        }
+    }
+}

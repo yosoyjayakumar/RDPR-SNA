@@ -97,9 +97,9 @@ document.addEventListener('keydown', function(e) {
 
 // Open mapped URL by key
 function openMapped(key){
-    const url = window.URLS && window.URLS[key];
-    if (!url) return;
-    window.open(url, '_blank');
+    const data = window.URLS && window.URLS[key];
+    if (!data || !data.url) return;
+    window.open(data.url, '_blank');
 }
 
 // Populate anchors and buttons that use data-url-key
@@ -107,14 +107,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const elems = document.querySelectorAll('[data-url-key]');
     elems.forEach(el => {
         const key = el.getAttribute('data-url-key');
-        const url = window.URLS && window.URLS[key];
-        if (!url) return;
+        const data = window.URLS && window.URLS[key];
+        if (!data) return;
         if (el.tagName.toLowerCase() === 'a'){
-            el.setAttribute('href', url);
+            el.setAttribute('href', data.url);
             el.setAttribute('target', '_blank');
         } else {
-            // store direct url on element dataset for other handlers
-            el.dataset.url = url;
+            el.dataset.url = data.url;
+        }
+        const img = el.querySelector('img.card-logo');
+        if (img && data.img) {
+            img.setAttribute('src', data.img);
+            if (data.alt) {
+                img.setAttribute('alt', data.alt);
+            }
+        }
+        if (data.badge) {
+            const badge = el.querySelector('.card-badge');
+            if (badge) {
+                if (data.badge.class) {
+                    badge.className = 'card-badge ' + data.badge.class;
+                }
+                const icon = badge.querySelector('.badge-icon');
+                if (icon && data.badge.icon) {
+                    icon.textContent = data.badge.icon;
+                }
+                if (data.badge.text) {
+                    badge.appendChild(document.createTextNode(data.badge.text));
+                }
+            }
         }
     });
     updateVisitCount();
