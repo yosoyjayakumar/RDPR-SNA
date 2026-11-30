@@ -60,7 +60,7 @@
                         </button>
                     </div>
                 </div>
-                <span class="top-version">v1.0.4</span> 
+                <span class="top-version">v1.1.0</span> 
             </div>
             <h1>RDPR-SNA</h1>
             <div class="search-wrap">
@@ -80,7 +80,7 @@
                             <div class="card-title">Karuvoolam</div>
                         </div>
                          <div class="card" data-url-key="NIC_Mail" onclick="openMapped('NIC_Mail')">
-                            <div class="card-media"><img src="Icon/email.png" class="card-logo" alt="NIC_Mail"></div>
+                            <div class="card-media"><img src="Icon/NICMail.webp" class="card-logo" alt="NIC_Mail"></div>
                             <div class="card-title">NIC Mail</div>
                         </div>
                         <div class="card" data-url-key="WhatsApp" onclick="openMapped('WhatsApp')">
@@ -98,15 +98,23 @@
                     </div>
                 </section>
                 <section class="section">
-                    <h2 class="section-title">Tools</h2>
+                    <h2 class="section-title">LowPow Tools</h2>
                     <div class="card-grid">
-                        <div class="card" onclick="showPage('engineers')">
-                               <div class="card-media"><img src="Icon/calculator.png" class="card-logo" alt="Engineers Tool"></div>
-                            <div class="card-title">Engineers Tool</div>
-                        </div>
-                        <div class="card" onclick="showPage('games')">
-                            <div class="card-media"><img src="Icon/Games.png" class="card-logo" alt="Offline Puzzle Games"></div>
+                        <div class="card" onclick="window.open('https://tools.lowpow.dev/games/', '_blank', 'noopener,noreferrer')">
+                            <div class="card-media"><img src="Icon/LowPow_Games.webp" class="card-logo" alt="Offline Puzzle Games"></div>
                             <div class="card-title">Games</div>
+                        </div>
+                        <div class="card" onclick="window.open('https://tools.lowpow.dev/pdf-tools/', '_blank', 'noopener,noreferrer')">
+                            <div class="card-media"><img src="Icon/LowPow_PDF.webp" class="card-logo" alt="LowPow PDF"></div>
+                            <div class="card-title">PDF</div>
+                        </div>
+                        <div class="card" onclick="window.open('https://tools.lowpow.dev/reporting/', '_blank', 'noopener,noreferrer')">
+                            <div class="card-media"><img src="Icon/LowPow_Album.webp" class="card-logo" alt="Album"></div>
+                            <div class="card-title">Album</div>
+                        </div>
+                        <div class="card" onclick="window.open('https://play.google.com/store/apps/details?id=com.lowpow.gpsnote', '_blank', 'noopener,noreferrer')">
+                            <div class="card-media"><img src="Icon/GPSNote.webp" class="card-logo" alt="GPSNote"></div>
+                            <div class="card-title">GPSNote</div>
                         </div>
                     </div>
                 </section>
@@ -264,333 +272,6 @@
                 </section>
             </div>
         </div>
-        <div id="games" class="page">
-            <div class="top-menu">
-                <button class="top-button" onclick="showPage('home')">
-                    <span class="top-button-icon">←</span>
-                    Back
-                </button>
-                <span class="top-version">Games v2.0.0</span>
-            </div>
-            <h1>Arcade Zone</h1>
-            
-            <div class="arcade-container">
-                <!-- Sidebar / Tab Selector -->
-                <div class="arcade-selector" role="tablist" aria-label="Game Selection">
-                    <button type="button" class="arcade-tab-btn active" data-game="scramble" role="tab" aria-selected="true" aria-controls="pane-scramble">
-                        <span class="arcade-tab-icon">🔤</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Word Scramble</span>
-                            <span class="arcade-tab-tag">Word Puzzle</span>
-                        </div>
-                    </button>
-                    <button type="button" class="arcade-tab-btn" data-game="sliding" role="tab" aria-selected="false" aria-controls="pane-sliding">
-                        <span class="arcade-tab-icon">🧩</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Sliding Puzzle</span>
-                            <span class="arcade-tab-tag">Logic Tile</span>
-                        </div>
-                    </button>
-                    <button type="button" class="arcade-tab-btn" data-game="guess" role="tab" aria-selected="false" aria-controls="pane-guess">
-                        <span class="arcade-tab-icon">🎯</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Guess Number</span>
-                            <span class="arcade-tab-tag">Deduction</span>
-                        </div>
-                    </button>
-                    <button type="button" class="arcade-tab-btn" data-game="math" role="tab" aria-selected="false" aria-controls="pane-math">
-                        <span class="arcade-tab-icon">⚡</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Math Challenge</span>
-                            <span class="arcade-tab-tag">Speed Arithmetic</span>
-                        </div>
-                    </button>
-                    <button type="button" class="arcade-tab-btn" data-game="ttt" role="tab" aria-selected="false" aria-controls="pane-ttt">
-                        <span class="arcade-tab-icon">❌</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Tic Tac Toe</span>
-                            <span class="arcade-tab-tag">1v1 Classic</span>
-                        </div>
-                    </button>
-                    <button type="button" class="arcade-tab-btn" data-game="chess" role="tab" aria-selected="false" aria-controls="pane-chess">
-                        <span class="arcade-tab-icon">👑</span>
-                        <div class="arcade-tab-text">
-                            <span class="arcade-tab-title">Chess Sandbox</span>
-                            <span class="arcade-tab-tag">Tactics Board</span>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Main Game Cabinet -->
-                <div class="arcade-cabinet">
-                    <div class="cabinet-overlay"></div>
-                    
-                    <!-- Word Scramble Pane -->
-                    <div class="game-pane active" id="pane-scramble" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>🔤 Word Scramble</h2>
-                            <div class="pane-stat">🔥 Streak: <span id="scrambleStreak">0</span></div>
-                        </div>
-                        <p class="game-desc">Unscramble the letters below to find the correct word. Use the hint if you get stuck!</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="scramble-letters" id="scrambleLetters" aria-live="polite"></div>
-                            <p class="scramble-hint">💡 <strong>Hint:</strong> <span id="scrambleHint"></span></p>
-                            
-                            <div class="game-input-group">
-                                <input type="text" id="scrambleGuess" placeholder="Type your answer..." aria-label="Word scramble guess">
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="checkScrambleBtn" class="btn">Check Answer</button>
-                                <button type="button" id="newScrambleBtn" class="btn btn-secondary">New Puzzle</button>
-                            </div>
-                            <div class="game-message" id="scrambleFeedback">Try solving the scramble above.</div>
-                        </div>
-                    </div>
-
-                    <!-- Sliding Puzzle Pane -->
-                    <div class="game-pane" id="pane-sliding" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>🧩 Sliding Puzzle</h2>
-                            <div class="pane-stats">
-                                <div class="pane-stat">🔢 Moves: <span id="slidingMoves">0</span></div>
-                                <div class="pane-stat">⏱️ Time: <span id="slidingTimer">00:00</span></div>
-                            </div>
-                        </div>
-                        <p class="game-desc">Rearrange the tiles in ascending order (1 to 8) from top-left. Tap a tile adjacent to the empty slot to slide it.</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="puzzle-board-container">
-                                <div class="puzzle-board" id="slidingBoard" aria-label="Sliding puzzle board"></div>
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="shufflePuzzleBtn" class="btn">Shuffle Board</button>
-                                <button type="button" id="resetPuzzleBtn" class="btn btn-secondary">Reset Solved</button>
-                            </div>
-                            <div class="game-message" id="slidingFeedback">Tap a tile next to the empty space to move it.</div>
-                        </div>
-                    </div>
-
-                    <!-- Guess the Number Pane -->
-                    <div class="game-pane" id="pane-guess" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>🎯 Guess the Number</h2>
-                            <div class="pane-stat">🛡️ Attempts: <span id="guessNumberAttempts">0</span></div>
-                        </div>
-                        <p class="game-desc">Find the secret number between 1 and 100. We'll tell you if your guess is too high or too low!</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="guess-meter">
-                                <div class="guess-range">Range: 1 – 100</div>
-                            </div>
-                            
-                            <div class="game-input-group">
-                                <input type="number" id="guessNumberInput" min="1" max="100" placeholder="Enter number (1-100)..." aria-label="Guess the number">
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="guessNumberBtn" class="btn">Submit Guess</button>
-                                <button type="button" id="newGuessNumberBtn" class="btn btn-secondary">New Game</button>
-                            </div>
-                            <div class="game-message" id="guessNumberFeedback">Try to find the secret number.</div>
-                            
-                            <div class="guess-history-container">
-                                <h4>Guess History</h4>
-                                <div class="guess-history" id="guessHistory"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Math Challenge Pane -->
-                    <div class="game-pane" id="pane-math" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>⚡ Math Challenge</h2>
-                            <div class="pane-stats">
-                                <div class="pane-stat">🔥 Combo: <span id="mathCombo">0</span></div>
-                                <div class="pane-stat">🏆 High: <span id="mathHighScore">0</span></div>
-                            </div>
-                        </div>
-                        <p class="game-desc">Solve the arithmetic expression as fast as possible to keep your combo alive!</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="math-display">
-                                <span class="math-label">Solve:</span>
-                                <span id="mathProblem" class="math-equation">...</span>
-                            </div>
-                            
-                            <div class="game-input-group">
-                                <input type="number" id="mathAnswerInput" placeholder="Your answer..." aria-label="Math challenge answer">
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="checkMathBtn" class="btn">Submit Answer</button>
-                                <button type="button" id="newMathBtn" class="btn btn-secondary">Skip Problem</button>
-                            </div>
-                            <div class="game-message" id="mathFeedback">Solve the problem shown above.</div>
-                        </div>
-                    </div>
-
-                    <!-- Tic Tac Toe Pane -->
-                    <div class="game-pane" id="pane-ttt" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>❌ Tic Tac Toe ⭕</h2>
-                            <div class="pane-stats">
-                                <div class="pane-stat">❌ X: <span id="tttWinsX">0</span></div>
-                                <div class="pane-stat">⭕ O: <span id="tttWinsO">0</span></div>
-                            </div>
-                        </div>
-                        <p class="game-desc">Classic 2-player local battle. Take turns placing marks. Align 3 of your symbols to win!</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="ttt-board-container">
-                                <div class="tic-tac-toe-board" id="tictactoeBoard" aria-label="Tic Tac Toe board"></div>
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="resetTicTacToeBtn" class="btn">Reset Game</button>
-                                <button type="button" id="resetTttScoresBtn" class="btn btn-secondary">Reset Score</button>
-                            </div>
-                            <div class="game-message" id="tictactoeFeedback">Start the game by clicking a cell.</div>
-                        </div>
-                    </div>
-
-                    <!-- Chess Sandbox Pane -->
-                    <div class="game-pane" id="pane-chess" role="tabpanel">
-                        <div class="pane-header">
-                            <h2>👑 Chess Sandbox</h2>
-                            <div class="pane-stat">⚡ Free Play</div>
-                        </div>
-                        <p class="game-desc">A sandbox chessboard to test tactics and map coordinates. Click a piece to select it, then click a target cell to move it. Click "Reset Board" to revert.</p>
-                        
-                        <div class="game-sandbox">
-                            <div class="chess-board-container">
-                                <div class="chess-board" id="chessBoard" aria-label="Chess board"></div>
-                            </div>
-                            
-                            <div class="game-actions">
-                                <button type="button" id="resetChessBtn" class="btn">Reset Board</button>
-                                <button type="button" id="flipChessBtn" class="btn btn-secondary">Flip Board</button>
-                            </div>
-                            <div class="game-message" id="chessFeedback">Click a piece to begin.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="engineers" class="page">
-            <div class="top-menu">
-                    <button class="top-button" onclick="showPage('home')">
-                        <span class="top-button-icon">←</span>
-                        Back
-                    </button>
-                    <span class="top-version">ET v1.0.2</span>
-                </div>
-                <h1>Engineers Tool</h1>
-                <div class="page-content">
-                    <p>Road, bridge, building and construction measurement calculators for engineers and site work.</p>
-                    <div class="tool-grid">
-                        <div class="tool-card">
-                            <h3>Road Surface & Asphalt</h3>
-                            <form id="roadCalcForm">
-                                <label for="roadLength">Length (m)</label>
-                                <input type="number" id="roadLength" name="roadLength" min="0" step="0.01" placeholder="Enter road length">
-                                <label for="roadWidth">Width (m)</label>
-                                <input type="number" id="roadWidth" name="roadWidth" min="0" step="0.01" placeholder="Enter road width">
-                                <label for="roadThickness">Thickness (mm)</label>
-                                <input type="number" id="roadThickness" name="roadThickness" min="0" step="0.1" placeholder="Enter layer thickness">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="roadResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="roadResult">Enter values and click calculate.</div>
-                        </div>
-                        <div class="tool-card">
-                            <h3>Bridge Load Estimate</h3>
-                            <form id="bridgeCalcForm">
-                                <label for="bridgeSpan">Span Length (m)</label>
-                                <input type="number" id="bridgeSpan" name="bridgeSpan" min="0" step="0.01" placeholder="Enter bridge span">
-                                <label for="totalLoad">Total Load (kN)</label>
-                                <input type="number" id="totalLoad" name="totalLoad" min="0" step="0.1" placeholder="Enter design load">
-                                <label for="numBeams">Number of Beams</label>
-                                <input type="number" id="numBeams" name="numBeams" min="1" step="1" placeholder="Enter beam count">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="bridgeResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="bridgeResult">Enter values and click calculate.</div>
-                        </div>
-                        <div class="tool-card">
-                            <h3>Building Volume</h3>
-                            <form id="buildingCalcForm">
-                                <label for="buildingLength">Length (m)</label>
-                                <input type="number" id="buildingLength" name="buildingLength" min="0" step="0.01" placeholder="Enter building length">
-                                <label for="buildingWidth">Width (m)</label>
-                                <input type="number" id="buildingWidth" name="buildingWidth" min="0" step="0.01" placeholder="Enter building width">
-                                <label for="buildingHeight">Height (m)</label>
-                                <input type="number" id="buildingHeight" name="buildingHeight" min="0" step="0.01" placeholder="Enter building height">
-                                <label for="wallThickness">Wall Thickness (mm)</label>
-                                <input type="number" id="wallThickness" name="wallThickness" min="0" step="0.1" placeholder="Enter wall thickness">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="buildingResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="buildingResult">Enter values and click calculate.</div>
-                        </div>
-                        <div class="tool-card">
-                            <h3>Rebar Weight</h3>
-                            <form id="rebarCalcForm">
-                                <label for="rebarDiameter">Diameter (mm)</label>
-                                <input type="number" id="rebarDiameter" name="rebarDiameter" min="0" step="0.1" placeholder="Enter bar diameter">
-                                <label for="rebarLength">Length per Bar (m)</label>
-                                <input type="number" id="rebarLength" name="rebarLength" min="0" step="0.01" placeholder="Enter length per bar">
-                                <label for="rebarCount">Number of Bars</label>
-                                <input type="number" id="rebarCount" name="rebarCount" min="1" step="1" placeholder="Enter bar count">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="rebarResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="rebarResult">Enter values and click calculate.</div>
-                        </div>
-                        <div class="tool-card">
-                            <h3>Earthwork Volume</h3>
-                            <form id="earthworkCalcForm">
-                                <label for="startArea">Start Area (m²)</label>
-                                <input type="number" id="startArea" name="startArea" min="0" step="0.01" placeholder="Enter start area">
-                                <label for="endArea">End Area (m²)</label>
-                                <input type="number" id="endArea" name="endArea" min="0" step="0.01" placeholder="Enter end area">
-                                <label for="earthworkLength">Length (m)</label>
-                                <input type="number" id="earthworkLength" name="earthworkLength" min="0" step="0.01" placeholder="Enter length">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="earthworkResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="earthworkResult">Enter values and click calculate.</div>
-                        </div>
-                        <div class="tool-card">
-                            <h3>Concrete Quantity</h3>
-                            <form id="concreteCalcForm">
-                                <label for="concreteLength">Length (m)</label>
-                                <input type="number" id="concreteLength" name="concreteLength" min="0" step="0.01" placeholder="Enter length">
-                                <label for="concreteWidth">Width (m)</label>
-                                <input type="number" id="concreteWidth" name="concreteWidth" min="0" step="0.01" placeholder="Enter width">
-                                <label for="concreteDepth">Depth (mm)</label>
-                                <input type="number" id="concreteDepth" name="concreteDepth" min="0" step="0.1" placeholder="Enter depth">
-                                <button type="submit" class="calc-btn">Calculate</button>
-                                <button type="button" class="clear-btn" data-result="concreteResult">Clear</button>
-                            </form>
-                            <div class="calc-result" id="concreteResult">Enter values and click calculate.</div>
-                        </div>
-                    </div>
-                    <div class="feature-list">
-                        <h3>Additional calculations coming soon</h3>
-                        <ul>
-                            <li>Beam load distribution</li>
-                            <li>Column reinforcement sizing</li>
-                            <li>Material conversion checks</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-counter">
-                <p>Total Visits: <span id="visit-count">...</span></p>
-            </div>
         </div>
 
     </div>
