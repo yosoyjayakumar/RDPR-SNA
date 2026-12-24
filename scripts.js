@@ -1,6 +1,6 @@
 // Immediate Theme initialization to prevent style flashing before DOM renders
 (function() {
-    const savedTheme = localStorage.getItem('theme') || 'auto';
+    const savedTheme = localStorage.getItem('theme') || 'cosmic';
     let themeToApply = savedTheme;
     if (savedTheme === 'auto') {
         const dailyThemes = ['solar', 'cosmic', 'cyberpunk', 'ocean', 'forest', 'aurora', 'cyberpunk'];
