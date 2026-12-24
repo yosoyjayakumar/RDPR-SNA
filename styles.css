@@ -201,7 +201,7 @@
 }
 
 [data-theme="light"] .card-media {
-    background: rgba(15, 23, 42, 0.04);
+    background: #1e293b;
 }
 
 [data-theme="light"] .card:hover {
