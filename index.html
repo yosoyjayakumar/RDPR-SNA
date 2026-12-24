@@ -9,9 +9,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        #snowToggle.snow-paused {
+            opacity: 0.6;
+        }
+    </style>
 </head>
 <body>
-    <canvas id="bgCanvas"></canvas>
+    <canvas id="snowCanvas" class="snow-canvas"></canvas>
     <div class="container">
         <!-- Home Page -->
         <div id="home" class="page active">
@@ -24,43 +38,56 @@
                     <span class="top-button-icon">🔗</span>
                     Source Code
                 </a>
-                <div class="theme-select-container">
-                    <button type="button" class="top-button" id="themeBtn" aria-label="Toggle Theme Menu" aria-haspopup="true" aria-expanded="false">
-                        <span class="top-button-icon">🎨</span>
-                        Theme
+                <div class="settings-container">
+                    <button type="button" class="top-button" id="settingsBtn" aria-label="Toggle Settings" aria-haspopup="true" aria-expanded="false">
+                        <span class="top-button-icon">⚙️</span>
+                        Settings
                     </button>
-                    <div class="theme-dropdown" id="themeDropdown" aria-label="Theme selection menu">
-                        <button type="button" class="theme-option active" data-theme="auto" aria-label="Select Automatic Daily Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #ff007f 0%, #7f00ff 50%, #00f0ff 100%); border: 1px solid rgba(255, 255, 255, 0.4);"></span>
-                            Automatic (Daily)
-                        </button>
-                        <button type="button" class="theme-option" data-theme="cosmic" aria-label="Select Cosmic Violet Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></span>
-                            Cosmic Violet
-                        </button>
-                        <button type="button" class="theme-option" data-theme="aurora" aria-label="Select Midnight Aurora Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #020617 0%, #0f172a 100%); border: 1px solid rgba(16, 185, 129, 0.4);"></span>
-                            Midnight Aurora
-                        </button>
-                        <button type="button" class="theme-option" data-theme="cyberpunk" aria-label="Select Cyberpunk Glow Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #09090b 0%, #180828 100%); border: 1px solid rgba(244, 63, 94, 0.4);"></span>
-                            Cyberpunk Glow
-                        </button>
-                        <button type="button" class="theme-option" data-theme="ocean" aria-label="Select Ocean Breeze Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #032b45 0%, #075e8a 100%); border: 1px solid rgba(56, 189, 248, 0.4);"></span>
-                            Ocean Breeze
-                        </button>
-                        <button type="button" class="theme-option" data-theme="solar" aria-label="Select Solar Eclipse Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #1c0a00 0%, #3a1c00 100%); border: 1px solid rgba(249, 115, 22, 0.4);"></span>
-                            Solar Eclipse
-                        </button>
-                        <button type="button" class="theme-option" data-theme="forest" aria-label="Select Nordic Forest Theme">
-                            <span class="theme-preview" style="background: linear-gradient(135deg, #051c14 0%, #0a2d20 100%); border: 1px solid rgba(34, 197, 94, 0.4);"></span>
-                            Nordic Forest
-                        </button>
+                    <div class="settings-dropdown" id="settingsDropdown" aria-label="Settings menu">
+                        <div class="settings-section">
+                            <div class="settings-label">Theme</div>
+                            <button type="button" class="theme-option active" data-theme="auto" aria-label="Select Automatic Daily Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #ff007f 0%, #7f00ff 50%, #00f0ff 100%); border: 1px solid rgba(255, 255, 255, 0.4);"></span>
+                                Automatic (Daily)
+                            </button>
+                            <button type="button" class="theme-option" data-theme="cosmic" aria-label="Select Cosmic Violet Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></span>
+                                Cosmic Violet
+                            </button>
+                            <button type="button" class="theme-option" data-theme="aurora" aria-label="Select Midnight Aurora Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #020617 0%, #0f172a 100%); border: 1px solid rgba(16, 185, 129, 0.4);"></span>
+                                Midnight Aurora
+                            </button>
+                            <button type="button" class="theme-option" data-theme="cyberpunk" aria-label="Select Cyberpunk Glow Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #09090b 0%, #180828 100%); border: 1px solid rgba(244, 63, 94, 0.4);"></span>
+                                Cyberpunk Glow
+                            </button>
+                            <button type="button" class="theme-option" data-theme="ocean" aria-label="Select Ocean Breeze Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #032b45 0%, #075e8a 100%); border: 1px solid rgba(56, 189, 248, 0.4);"></span>
+                                Ocean Breeze
+                            </button>
+                            <button type="button" class="theme-option" data-theme="solar" aria-label="Select Solar Eclipse Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #1c0a00 0%, #3a1c00 100%); border: 1px solid rgba(249, 115, 22, 0.4);"></span>
+                                Solar Eclipse
+                            </button>
+                            <button type="button" class="theme-option" data-theme="forest" aria-label="Select Nordic Forest Theme">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #051c14 0%, #0a2d20 100%); border: 1px solid rgba(34, 197, 94, 0.4);"></span>
+                                Nordic Forest
+                            </button>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-label">Effects</div>
+                            <label class="toggle-switch" id="snowToggle" aria-label="Toggle Snow Effect">
+                                <span class="settings-icon">❄️</span>
+                                <span class="switch-label">Snow Effect</span>
+                                <span class="toggle-indicator" id="snowIndicator">On</span>
+                                <input type="checkbox" id="snowCheckbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
                     </div>
                 </div>
-                <span class="top-version">v1.1.0</span> 
+                <span class="top-version">v1.1.0</span>
             </div>
             <h1>RDPR-SNA</h1>
             <div class="search-wrap">
@@ -142,12 +169,21 @@
                     <h2 class="section-title">A1 Section</h2>
                     <div class="card-grid">
                         <div class="card" data-url-key="E2E" onclick="openMapped('E2E')">
-                               <div class="card-media"><img src="Icon/E2E.png" class="card-logo" alt="E2E"></div>
+                            <div class="card-media"><img src="Icon/E2E.png" class="card-logo" alt="E2E"></div>
                             <div class="card-title">E2E</div>
                         </div>
-                         <div class="card" data-url-key="NHIS" onclick="openMapped('NHIS')">
-                               <div class="card-media"><img src="Icon/NHIS.png" class="card-logo" alt="NHIS"></div>
-                               <span class="card-badge tnpass"><span class="badge-icon"></span>New</span>
+                        <div class="card" data-url-key="E Office" onclick="openMapped('E Office')">
+                            <div class="card-media"><img src="Icon/EOffice.png" class="card-logo" alt="E Office"></div>
+                            <div class="card-title">E Office</div>
+                        </div>
+                        <div class="card" data-url-key="NHIS" onclick="openMapped('NHIS')">
+                            <div class="card-media"><img src="Icon/NHIS.png" class="card-logo" alt="NHIS"></div>
+                            <span class="card-badge tnpass"><span class="badge-icon"></span>Old</span>
+                            <div class="card-title">NHIS Card</div>
+                        </div>
+                        <div class="card" data-url-key="NHIS Card" onclick="openMapped('NHIS Card')">
+                            <div class="card-media"><img src="Icon/NHIS.png" class="card-logo" alt="NHIS Card"></div>
+                            <span class="card-badge tnpass"><span class="badge-icon"></span>New</span>
                             <div class="card-title">NHIS Card</div>
                         </div>
                     </div>
@@ -297,17 +333,127 @@
             document.body.appendChild(script);
         })();
     </script>
-    <!-- <script>
-        document.addEventListener("visibilitychange", function() {
-            if (document.visibilityState === 'visible') {
-                window.location.reload();
+    <script>
+        (function() {
+            var canvas = document.getElementById('snowCanvas');
+            var ctx = canvas.getContext('2d');
+            var width, height;
+            var snowflakes = [];
+            var snowCount = 80;
+            var paused = false;
+            var animId;
+
+            var toggleBtn = document.getElementById('snowToggle');
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
             }
-        });
-        window.addEventListener("pageshow", function(event) {
-            if (event.persisted) {
-                window.location.reload();
+
+            function Snowflake() {
+                this.reset();
             }
-        });
-    </script> -->
+
+            Snowflake.prototype.reset = function() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * -height;
+                this.size = Math.random() * 5 + 2;
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.drift = Math.random() * Math.PI * 2;
+                this.driftSpeed = Math.random() * 0.03 + 0.01;
+                this.color = Math.random() > 0.7 ? '#e0f7ff' : '#ffffff';
+                this.shape = Math.floor(Math.random() * 3);
+            };
+
+            Snowflake.prototype.update = function() {
+                this.y += this.speedY;
+                this.x += Math.sin(this.drift) * this.speedX;
+                this.drift += this.driftSpeed;
+                if (this.y > height) this.reset();
+            };
+
+            Snowflake.prototype.draw = function() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                if (this.shape === 0) {
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                } else if (this.shape === 1) {
+                    for (var i = 0; i < 6; i++) {
+                        var angle = (i * Math.PI / 3) + this.drift;
+                        var ox = this.x + Math.cos(angle) * this.size;
+                        var oy = this.y + Math.sin(angle) * this.size;
+                        if (i === 0) ctx.moveTo(ox, oy);
+                        else ctx.lineTo(ox, oy);
+                    }
+                    ctx.closePath();
+                } else {
+                    ctx.moveTo(this.x, this.y - this.size);
+                    ctx.lineTo(this.x - this.size * 0.5, this.y + this.size * 0.5);
+                    ctx.lineTo(this.x + this.size * 0.5, this.y + this.size * 0.5);
+                    ctx.closePath();
+                }
+                ctx.fill();
+                if (this.size > 3.5) {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            };
+
+            function animate() {
+                if (!paused) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (var i = 0; i < snowflakes.length; i++) {
+                        snowflakes[i].update();
+                        snowflakes[i].draw();
+                    }
+                }
+                animId = requestAnimationFrame(animate);
+            }
+
+            function init() {
+                resize();
+                window.addEventListener('resize', resize);
+                for (var i = 0; i < snowCount; i++) {
+                    snowflakes.push(new Snowflake());
+                }
+                animate();
+
+                if (toggleBtn) {
+                    const indicator = document.getElementById('snowIndicator');
+                    const checkbox = document.getElementById('snowCheckbox');
+                    const slider = toggleBtn.querySelector('.slider');
+
+                    function applySnowState(isOn) {
+                        paused = !isOn;
+                        canvas.style.visibility = isOn ? 'visible' : 'hidden';
+                        toggleBtn.classList.toggle('active', isOn);
+                        toggleBtn.classList.toggle('snow-paused', !isOn);
+                        if (indicator) {
+                            indicator.textContent = isOn ? 'On' : 'Off';
+                        }
+                        if (checkbox) checkbox.checked = isOn;
+                        if (slider) {
+                            slider.style.background = isOn ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.25)';
+                        }
+                    }
+
+                    toggleBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const isOn = !checkbox.checked;
+                        applySnowState(isOn);
+                    });
+
+                    // Initialize state
+                    applySnowState(true);
+                }
+            }
+
+            init();
+        })();
+    </script>
 </body>
 </html>

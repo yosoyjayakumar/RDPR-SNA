@@ -223,143 +223,15 @@ function initNumericKeypad() {
     });
 }
 
-// Optional: Add keyboard navigation
-(function(){
-    const canvas = document.getElementById('bgCanvas');
-    if (!canvas) return; // bail if canvas missing
-    const ctx = canvas.getContext('2d');
-    let width = 0, height = 0, particles = [];
-    const mouse = { x: null, y: null };
-
-    function resize(){
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        initParticles();
-    }
-
-    function rand(min, max){ return Math.random() * (max - min) + min; }
-
-    function getParticleHueRange() {
-        const styles = getComputedStyle(document.documentElement);
-        const min = parseInt(styles.getPropertyValue('--particle-hue-min')) || 180;
-        const max = parseInt(styles.getPropertyValue('--particle-hue-max')) || 260;
-        return { min, max };
-    }
-
-    function Particle(x,y,r){
-        this.x = x || rand(0,width);
-        this.y = y || rand(0,height);
-        this.vx = rand(-0.35,0.35);
-        this.vy = rand(-0.35,0.35);
-        this.r = r || rand(1,3.2);
-        this.baseR = this.r;
-        const range = getParticleHueRange();
-        this.h = rand(range.min, range.max);
-    }
-
-    Particle.prototype.update = function(){
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if(this.x < -10) this.x = width + 10;
-        if(this.x > width + 10) this.x = -10;
-        if(this.y < -10) this.y = height + 10;
-        if(this.y > height + 10) this.y = -10;
-
-        if(mouse.x !== null){
-            const dx = this.x - mouse.x;
-            const dy = this.y - mouse.y;
-            const dist = Math.sqrt(dx*dx + dy*dy) || 1;
-            if(dist < 120){
-                const force = (120 - dist) / 120;
-                this.x += (dx / dist) * force * 6;
-                this.y += (dy / dist) * force * 6;
-            }
-        }
-    };
-
-    Particle.prototype.draw = function(){
-        ctx.beginPath();
-        ctx.fillStyle = `hsla(${this.h}, 90%, 70%, 0.95)`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `hsla(${this.h}, 90%, 70%, 0.9)`;
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-    };
-
-    function initParticles(){
-        particles = [];
-        const area = width * height;
-        const count = Math.max(18, Math.min(160, Math.floor(area/12000)));
-        for(let i=0;i<count;i++) particles.push(new Particle());
-    }
-
-    function connect(){
-        for(let i=0;i<particles.length;i++){
-            for(let j=i+1;j<particles.length;j++){
-                const a = particles[i];
-                const b = particles[j];
-                const dx = a.x - b.x;
-                const dy = a.y - b.y;
-                const d2 = dx*dx + dy*dy;
-                if(d2 < 16000){
-                    const alpha = 0.18 - (d2 / 16000) * 0.16;
-                    ctx.strokeStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 0.9;
-                    ctx.beginPath();
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(b.x, b.y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
-    function animate(){
-        ctx.clearRect(0,0,width,height);
-        for(const p of particles){ p.update(); p.draw(); }
-        connect();
-        requestAnimationFrame(animate);
-    }
-
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    window.addEventListener('mouseout', ()=> { mouse.x = null; mouse.y = null; });
-    window.addEventListener('resize', resize);
-
-    document.addEventListener('theme-changed', () => {
-        const range = getParticleHueRange();
-        particles.forEach(p => {
-            p.h = rand(range.min, range.max);
-        });
-    });
-
-    // styling canvas behind content without blocking interactions
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.zIndex = '0';
-    canvas.style.pointerEvents = 'none';
-    const container = document.querySelector('.container');
-    if (container) {
-        container.style.position = 'relative';
-        container.style.zIndex = '1';
-    }
-
-    resize();
-    animate();
-})();
 
 function initThemeSwitcher() {
-    const themeBtn = document.getElementById('themeBtn');
-    const themeDropdown = document.getElementById('themeDropdown');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsDropdown = document.getElementById('settingsDropdown');
     const themeOptions = document.querySelectorAll('.theme-option');
 
-    if (!themeBtn || !themeDropdown) return;
-    if (themeBtn.dataset.initialized === 'true') return;
-    themeBtn.dataset.initialized = 'true';
+    if (!settingsBtn || !settingsDropdown) return;
+    if (settingsBtn.dataset.initialized === 'true') return;
+    settingsBtn.dataset.initialized = 'true';
 
     function setTheme(theme) {
         let themeToApply = theme;
@@ -389,11 +261,11 @@ function initThemeSwitcher() {
     setTheme(currentTheme);
 
     // Toggle menu
-    themeBtn.addEventListener('click', (e) => {
+    settingsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isExpanded = themeBtn.getAttribute('aria-expanded') === 'true';
-        themeBtn.setAttribute('aria-expanded', !isExpanded);
-        themeDropdown.classList.toggle('show');
+        const isExpanded = settingsBtn.getAttribute('aria-expanded') === 'true';
+        settingsBtn.setAttribute('aria-expanded', !isExpanded);
+        settingsDropdown.classList.toggle('show');
     });
 
     // Option clicks
@@ -402,16 +274,16 @@ function initThemeSwitcher() {
             e.stopPropagation();
             const theme = option.getAttribute('data-theme');
             setTheme(theme);
-            themeDropdown.classList.remove('show');
-            themeBtn.setAttribute('aria-expanded', 'false');
+            settingsDropdown.classList.remove('show');
+            settingsBtn.setAttribute('aria-expanded', 'false');
         });
     });
 
     // Close on outside clicks
     document.addEventListener('click', (e) => {
-        if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
-            themeDropdown.classList.remove('show');
-            themeBtn.setAttribute('aria-expanded', 'false');
+        if (!settingsBtn.contains(e.target) && !settingsDropdown.contains(e.target)) {
+            settingsDropdown.classList.remove('show');
+            settingsBtn.setAttribute('aria-expanded', 'false');
         }
     });
 }

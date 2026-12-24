@@ -81,8 +81,22 @@
                 "alt": "NHIS",
                 "badge": {
                     "icon": "✓",
+                    "text": "Old"
+                }
+            },
+            "NHIS Card": {
+                "url": "https://claims.tn-nhis.net/nhis/Payer/PayerMembersearch.aspx",
+                "img": "Icon/NHIS.png",
+                "alt": "NHIS Card",
+                "badge": {
+                    "icon": "✓",
                     "text": "New"
                 }
+            },
+            "E Office": {
+                "url": "https://eoffice.tn.gov.in/",
+                "img": "Icon/EOffice.png",
+                "alt": "E Office"
             }
         },
         "A2 Section": {
