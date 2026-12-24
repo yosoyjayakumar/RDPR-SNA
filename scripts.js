@@ -224,14 +224,53 @@ function initNumericKeypad() {
 }
 
 
-function initThemeSwitcher() {
+function initSettingsPanel() {
     const settingsBtn = document.getElementById('settingsBtn');
-    const settingsDropdown = document.getElementById('settingsDropdown');
-    const themeOptions = document.querySelectorAll('.theme-option');
+    const settingsBackdrop = document.getElementById('settingsBackdrop');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const settingsClose = document.getElementById('settingsClose');
+    const themeCards = document.querySelectorAll('.theme-card');
+    const versionText = document.getElementById('settingsVersionText');
 
-    if (!settingsBtn || !settingsDropdown) return;
-    if (settingsBtn.dataset.initialized === 'true') return;
-    settingsBtn.dataset.initialized = 'true';
+    if (!settingsBtn || !settingsPanel || !settingsBackdrop) return;
+
+    // Mirror the top-menu version into the panel
+    if (versionText) {
+        const topVersion = document.querySelector('.top-version');
+        versionText.textContent = topVersion ? topVersion.textContent : 'v1.1.0';
+    }
+
+    function openSettings() {
+        settingsBackdrop.classList.add('open');
+        settingsPanel.classList.add('open');
+        settingsBackdrop.setAttribute('aria-hidden', 'false');
+        settingsPanel.setAttribute('aria-hidden', 'false');
+        settingsBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettings() {
+        settingsBackdrop.classList.remove('open');
+        settingsPanel.classList.remove('open');
+        settingsBackdrop.setAttribute('aria-hidden', 'true');
+        settingsPanel.setAttribute('aria-hidden', 'true');
+        settingsBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    settingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSettings();
+    });
+
+    settingsClose.addEventListener('click', closeSettings);
+    settingsBackdrop.addEventListener('click', closeSettings);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && settingsPanel.classList.contains('open')) {
+            closeSettings();
+        }
+    });
 
     function setTheme(theme) {
         let themeToApply = theme;
@@ -243,55 +282,65 @@ function initThemeSwitcher() {
         document.documentElement.setAttribute('data-theme', themeToApply);
         localStorage.setItem('theme', theme);
 
-        // Update active class on dropdown options
-        themeOptions.forEach(opt => {
-            if (opt.getAttribute('data-theme') === theme) {
-                opt.classList.add('active');
-            } else {
-                opt.classList.remove('active');
-            }
-        });
-
         // Broadcast event for particles to update their hues
         document.dispatchEvent(new CustomEvent('theme-changed'));
+
+        // Sync active state on theme cards
+        themeCards.forEach(card => {
+            const isActive = card.getAttribute('data-theme') === theme;
+            card.classList.toggle('active', isActive);
+            card.setAttribute('aria-pressed', isActive);
+        });
     }
 
-    // Initialize dropdown active classes
+    // Sync active theme card from saved preference
     const currentTheme = localStorage.getItem('theme') || 'auto';
-    setTheme(currentTheme);
-
-    // Toggle menu
-    settingsBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isExpanded = settingsBtn.getAttribute('aria-expanded') === 'true';
-        settingsBtn.setAttribute('aria-expanded', !isExpanded);
-        settingsDropdown.classList.toggle('show');
-    });
-
-    // Option clicks
-    themeOptions.forEach(option => {
-        option.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const theme = option.getAttribute('data-theme');
-            setTheme(theme);
-            settingsDropdown.classList.remove('show');
-            settingsBtn.setAttribute('aria-expanded', 'false');
+    themeCards.forEach(card => {
+        const isActive = card.getAttribute('data-theme') === currentTheme;
+        card.classList.toggle('active', isActive);
+        card.setAttribute('aria-pressed', isActive);
+        card.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            setTheme(card.getAttribute('data-theme'));
         });
     });
 
-    // Close on outside clicks
-    document.addEventListener('click', (e) => {
-        if (!settingsBtn.contains(e.target) && !settingsDropdown.contains(e.target)) {
-            settingsDropdown.classList.remove('show');
-            settingsBtn.setAttribute('aria-expanded', 'false');
-        }
-    });
+    // Reset settings to defaults
+    const resetRow = document.getElementById('settingsResetRow');
+    if (resetRow) {
+        resetRow.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (confirm('Reset all settings to defaults?')) {
+                localStorage.removeItem('theme');
+                setTheme('auto');
+                document.dispatchEvent(new CustomEvent('snow-set', { detail: { on: true } }));
+            }
+        });
+    }
+
+    // Feedback link
+    const feedbackRow = document.getElementById('settingsFeedbackRow');
+    if (feedbackRow) {
+        feedbackRow.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            window.open('https://forms.gle/sMkRXwZXsEPDdQp3A', '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    // Source code link
+    const sourceRow = document.getElementById('settingsSourceRow');
+    if (sourceRow) {
+        sourceRow.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            window.open('https://github.com/yosoyjayakumar/RDPR-SNA/', '_blank', 'noopener,noreferrer');
+        });
+    }
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initThemeSwitcher, { once: true });
+    document.addEventListener('DOMContentLoaded', initSettingsPanel, { once: true });
 } else {
-    initThemeSwitcher();
+    initSettingsPanel();
 }
 
 // Global search filter â€” filters visible cards by title or data-url-key

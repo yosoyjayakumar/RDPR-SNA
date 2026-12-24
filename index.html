@@ -39,54 +39,153 @@
                     Source Code
                 </a>
                 <div class="settings-container">
-                    <button type="button" class="top-button" id="settingsBtn" aria-label="Toggle Settings" aria-haspopup="true" aria-expanded="false">
-                        <span class="top-button-icon">⚙️</span>
-                        Settings
-                    </button>
-                    <div class="settings-dropdown" id="settingsDropdown" aria-label="Settings menu">
-                        <div class="settings-section">
-                            <div class="settings-label">Theme</div>
-                            <button type="button" class="theme-option active" data-theme="auto" aria-label="Select Automatic Daily Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #ff007f 0%, #7f00ff 50%, #00f0ff 100%); border: 1px solid rgba(255, 255, 255, 0.4);"></span>
-                                Automatic (Daily)
+    <button type="button" class="top-button" id="settingsBtn" aria-label="Toggle Settings" aria-haspopup="dialog" aria-expanded="false">
+        <span class="top-button-icon">⚙️</span>
+        Settings
+    </button>
+
+    <!-- Settings Backdrop -->
+    <div class="settings-backdrop" id="settingsBackdrop" aria-hidden="true"></div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-label="Settings" aria-hidden="true">
+        <div class="settings-panel-card">
+            <div class="settings-panel-header">
+                <h2 class="settings-panel-title">Settings</h2>
+                <button type="button" class="settings-close" id="settingsClose" aria-label="Close Settings">✕</button>
+            </div>
+
+            <div class="settings-content">
+                <!-- Appearance -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span class="settings-section-icon">🎨</span>
+                        <span class="settings-section-title">Appearance</span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label class="settings-field-label">Theme</label>
+                        <div class="theme-grid" id="themeGrid">
+                            <button type="button" class="theme-card active" data-theme="auto" aria-label="Select Automatic Daily Theme" aria-pressed="true">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #ff007f 0%, #7f00ff 50%, #00f0ff 100%); border: 1px solid rgba(255, 255, 255, 0.4);"></div>
+                                <div class="theme-card-name">Automatic</div>
+                                <div class="theme-card-desc">Daily</div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="cosmic" aria-label="Select Cosmic Violet Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></span>
-                                Cosmic Violet
+                            <button type="button" class="theme-card" data-theme="cosmic" aria-label="Select Cosmic Violet Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                                <div class="theme-card-name">Cosmic Violet</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="aurora" aria-label="Select Midnight Aurora Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #020617 0%, #0f172a 100%); border: 1px solid rgba(16, 185, 129, 0.4);"></span>
-                                Midnight Aurora
+                            <button type="button" class="theme-card" data-theme="aurora" aria-label="Select Midnight Aurora Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #020617 0%, #0f172a 100%); border: 1px solid rgba(16, 185, 129, 0.4);"></div>
+                                <div class="theme-card-name">Midnight Aurora</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="cyberpunk" aria-label="Select Cyberpunk Glow Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #09090b 0%, #180828 100%); border: 1px solid rgba(244, 63, 94, 0.4);"></span>
-                                Cyberpunk Glow
+                            <button type="button" class="theme-card" data-theme="cyberpunk" aria-label="Select Cyberpunk Glow Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #09090b 0%, #180828 100%); border: 1px solid rgba(244, 63, 94, 0.4);"></div>
+                                <div class="theme-card-name">Cyberpunk Glow</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="ocean" aria-label="Select Ocean Breeze Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #032b45 0%, #075e8a 100%); border: 1px solid rgba(56, 189, 248, 0.4);"></span>
-                                Ocean Breeze
+                            <button type="button" class="theme-card" data-theme="ocean" aria-label="Select Ocean Breeze Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #032b45 0%, #075e8a 100%); border: 1px solid rgba(56, 189, 248, 0.4);"></div>
+                                <div class="theme-card-name">Ocean Breeze</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="solar" aria-label="Select Solar Eclipse Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #1c0a00 0%, #3a1c00 100%); border: 1px solid rgba(249, 115, 22, 0.4);"></span>
-                                Solar Eclipse
+                            <button type="button" class="theme-card" data-theme="solar" aria-label="Select Solar Eclipse Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #1c0a00 0%, #3a1c00 100%); border: 1px solid rgba(249, 115, 22, 0.4);"></div>
+                                <div class="theme-card-name">Solar Eclipse</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                            <button type="button" class="theme-option" data-theme="forest" aria-label="Select Nordic Forest Theme">
-                                <span class="theme-preview" style="background: linear-gradient(135deg, #051c14 0%, #0a2d20 100%); border: 1px solid rgba(34, 197, 94, 0.4);"></span>
-                                Nordic Forest
+                            <button type="button" class="theme-card" data-theme="forest" aria-label="Select Nordic Forest Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #051c14 0%, #0a2d20 100%); border: 1px solid rgba(34, 197, 94, 0.4);"></div>
+                                <div class="theme-card-name">Nordic Forest</div>
+                                <div class="theme-card-desc"></div>
                             </button>
-                        </div>
-                        <div class="settings-section">
-                            <div class="settings-label">Effects</div>
-                            <label class="toggle-switch" id="snowToggle" aria-label="Toggle Snow Effect">
-                                <span class="settings-icon">❄️</span>
-                                <span class="switch-label">Snow Effect</span>
-                                <span class="toggle-indicator" id="snowIndicator">On</span>
-                                <input type="checkbox" id="snowCheckbox" checked>
-                                <span class="slider"></span>
-                            </label>
+                            <button type="button" class="theme-card" data-theme="light" aria-label="Select Light Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 1px solid rgba(15, 23, 42, 0.15);"></div>
+                                <div class="theme-card-name">Light</div>
+                                <div class="theme-card-desc"></div>
+                            </button>
+                            <button type="button" class="theme-card" data-theme="dark" aria-label="Select Dark Theme" aria-pressed="false">
+                                <div class="theme-preview" style="background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%); border: 1px solid rgba(148, 163, 184, 0.4);"></div>
+                                <div class="theme-card-name">Dark</div>
+                                <div class="theme-card-desc"></div>
+                            </button>
                         </div>
                     </div>
                 </div>
+
+                <!-- Effects -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span class="settings-section-icon">✨</span>
+                        <span class="settings-section-title">Effects</span>
+                    </div>
+
+                    <label class="toggle-switch" id="snowToggle" aria-label="Toggle Snow Effect">
+                        <span class="settings-icon">❄️</span>
+                        <span class="switch-label">Snow Effect</span>
+                        <span class="toggle-indicator" id="snowIndicator">On</span>
+                        <input type="checkbox" id="snowCheckbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- App -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span class="settings-section-icon">ℹ️</span>
+                        <span class="settings-section-title">App</span>
+                    </div>
+
+                    <div class="settings-row settings-row-clickable" id="settingsVersionRow">
+                        <div class="settings-row-content">
+                            <span class="settings-row-icon">🏷️</span>
+                            <div class="settings-row-info">
+                                <div class="settings-row-title">Version</div>
+                                <div class="settings-row-desc" id="settingsVersionText">v1.1.0</div>
+                            </div>
+                        </div>
+                        <span class="settings-row-chevron">›</span>
+                    </div>
+
+                    <div class="settings-row settings-row-clickable" id="settingsFeedbackRow">
+                        <div class="settings-row-content">
+                            <span class="settings-row-icon">💬</span>
+                            <div class="settings-row-info">
+                                <div class="settings-row-title">Feedback</div>
+                                <div class="settings-row-desc">Send feedback or report an issue</div>
+                            </div>
+                        </div>
+                        <span class="settings-row-chevron">›</span>
+                    </div>
+
+                    <div class="settings-row settings-row-clickable" id="settingsSourceRow">
+                        <div class="settings-row-content">
+                            <span class="settings-row-icon">🔗</span>
+                            <div class="settings-row-info">
+                                <div class="settings-row-title">Source Code</div>
+                                <div class="settings-row-desc">View on GitHub</div>
+                            </div>
+                        </div>
+                        <span class="settings-row-chevron">›</span>
+                    </div>
+
+                    <div class="settings-row settings-row-clickable settings-row-danger" id="settingsResetRow">
+                        <div class="settings-row-content">
+                            <span class="settings-row-icon">🔄</span>
+                            <div class="settings-row-info">
+                                <div class="settings-row-title">Reset Settings</div>
+                                <div class="settings-row-desc">Restore default theme and effects</div>
+                            </div>
+                        </div>
+                        <span class="settings-row-chevron">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
                 <span class="top-version">v1.1.0</span>
             </div>
             <h1>RDPR-SNA</h1>
@@ -357,13 +456,13 @@
             Snowflake.prototype.reset = function() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * -height;
-                this.size = Math.random() * 5 + 2;
+                this.size = Math.random() * 6 + 3;
                 this.speedY = Math.random() * 1.5 + 0.5;
                 this.speedX = Math.random() * 1 - 0.5;
                 this.opacity = Math.random() * 0.6 + 0.2;
                 this.drift = Math.random() * Math.PI * 2;
                 this.driftSpeed = Math.random() * 0.03 + 0.01;
-                this.color = Math.random() > 0.7 ? '#e0f7ff' : '#ffffff';
+                this.color = Math.random() > 0.5 ? '#ffffff' : '#cfe9ff';
                 this.shape = Math.floor(Math.random() * 3);
             };
 
@@ -445,6 +544,13 @@
                         e.stopPropagation();
                         const isOn = !checkbox.checked;
                         applySnowState(isOn);
+                    });
+
+                    // Allow external controllers (e.g. Settings panel reset) to set snow state
+                    document.addEventListener('snow-set', function(e) {
+                        if (e.detail && typeof e.detail.on === 'boolean') {
+                            applySnowState(e.detail.on);
+                        }
                     });
 
                     // Initialize state
